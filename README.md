@@ -2,7 +2,7 @@
 
 Play two-player cribbage in your browser, against the computer or against a friend online.
 
-**Play:** https://eliascapital.github.io/cribbage-rules/
+**Play:** https://eliascapital.github.io/Cribbage-Rules/
 
 ## Modes
 
