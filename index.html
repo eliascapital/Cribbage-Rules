@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cribbage-Rules!</title>
+  <meta name="description" content="Play cribbage online against a friend or against the computer.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">Cribbage<span>-Rules!</span></h1>
+    <div class="topbar-right">
+      <span id="mode-label"></span>
+      <button id="leave-btn" class="btn small ghost hidden">Leave game</button>
+    </div>
+  </header>
+
+  <!-- Lobby -->
+  <main id="lobby" class="screen">
+    <section class="panel lobby-card">
+      <p class="tagline">Two players. Fifteen-two, fifteen-four… first to 121 wins.</p>
+      <label class="field">Your name
+        <input id="name-input" maxlength="16" placeholder="Your name" autocomplete="nickname">
+      </label>
+
+      <div id="join-box" class="join-box hidden">
+        <p>You've been invited to an online game.</p>
+        <button id="join-btn" class="btn primary big">Join game</button>
+      </div>
+
+      <div id="menu-box" class="menu">
+        <button id="bot-btn" class="btn primary big">🤖 Play the bot</button>
+        <button id="host-btn" class="btn big">🌐 Play a friend online</button>
+      </div>
+
+      <div id="wait-box" class="wait-box hidden">
+        <p><strong>Send this link to your friend:</strong></p>
+        <div class="link-row">
+          <input id="invite-link" readonly>
+          <button id="copy-btn" class="btn small">Copy</button>
+        </div>
+        <p class="muted" id="wait-status">Waiting for your friend to join…</p>
+        <button id="cancel-btn" class="btn small ghost">Cancel</button>
+      </div>
+      <p id="lobby-error" class="error hidden"></p>
+    </section>
+
+    <section class="panel rules">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Deal:</b> each player gets 6 cards and throws 2 face down into the dealer's <em>crib</em>.</li>
+        <li><b>Cut:</b> a starter card is turned up. If it's a Jack, the dealer pegs 2 (<em>his heels</em>).</li>
+        <li><b>Play:</b> take turns laying cards, keeping a running count up to 31. Score 2 for making 15 or 31, 2/6/12 for pairs/three/four of a kind, and 1 per card for runs. If you can't play, it's a <em>Go</em>, and your opponent pegs 1 for the last card.</li>
+        <li><b>Show:</b> count your 4 cards plus the starter: 2 per fifteen, 2 per pair, runs, flushes, and 1 for the Jack of the starter's suit (<em>his nobs</em>). The dealer also counts the crib.</li>
+        <li>First to <b>121</b> wins. The scoring is done for you.</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Game -->
+  <main id="game" class="screen hidden">
+    <div id="banner" class="banner hidden"></div>
+
+    <section class="board panel" id="board"></section>
+
+    <div class="table-layout">
+      <section class="table panel">
+        <div class="seat opp">
+          <div class="seat-label" id="opp-label"></div>
+          <div class="cards" id="opp-hand"></div>
+        </div>
+
+        <div class="middle">
+          <div class="pile-box">
+            <div class="mini-label">Starter</div>
+            <div id="starter"></div>
+          </div>
+          <div class="play-area">
+            <div class="count-badge"><span id="count">0</span><small>count</small></div>
+            <div class="cards pile" id="pile"></div>
+            <div id="toast" class="toast hidden"></div>
+          </div>
+          <div class="pile-box">
+            <div class="mini-label" id="crib-label">Crib</div>
+            <div id="crib"></div>
+          </div>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="seat me">
+          <div class="cards hand" id="my-hand"></div>
+          <div class="seat-actions">
+            <button id="action-btn" class="btn primary hidden"></button>
+          </div>
+          <div class="seat-label" id="me-label"></div>
+        </div>
+      </section>
+
+      <aside class="log panel">
+        <h3>Game log</h3>
+        <ul id="log"></ul>
+      </aside>
+    </div>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="panel overlay-card" id="overlay-card"></div>
+    </div>
+  </main>
+
+  <footer class="footer">Cribbage-Rules! · free cribbage in your browser</footer>
+
+  <script src="js/vendor/peerjs.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
